@@ -147,3 +147,203 @@ Cloud · On-premise · On-device AI 08 / 08
 스에 집중하는 것이 합리적이다.
 자료 범위: 앞선 대화의 기술·사업 분석을 재구성했다. 외부 시장 데이터, 업체별 최신 제품 현황 및 실제 고객 수요는
 별도로 검증하지 않았다. 모든 비용 예시는 설명용 가정이다.
+
+
+AI PC의 GPU와 Discrete NPU
+경쟁력 및 사업 전략
+네. 이미지·영상 생성 및 편집 자체가 목적이라면 Discrete NPU보다 GPU가 더 경쟁력 있다고 판단합니다.
+특히 AI PC에 이미 고성능 GPU가 탑재되어 있다면 이미지·영상 처리 성능을 높이기 위해 별도의 Discrete NPU를 추
+가 구매할 가능성은 높지 않습니다.
+앞서 말씀드린 개인용 Always-on AI 응용 중에서도 이미지·영상 처리 분야는 GPU와의 경쟁 관계를 고려하여 사업성
+을 다시 평가할 필요가 있습니다.
+1. 이미지·영상 처리에서 GPU가 유리한 이유
+비교 항목 Discrete GPU Discrete NPU
+대규모 병렬 연산 매우 유리 Architecture에 따라 다름
+FP16/BF16 연산 매우 유리 제품에 따라 제한
+INT4/INT8 연산 효율 우수 매우 유리할 수 있음
+Memory Capacity 대용량 확보 가능 제품 설계에 따라 제한
+Memory BW 매우 높음 제품 설계에 따라 다름
+다양한 모델 지원 매우 유리 Compiler 및 연산자 지원에 의존
+Dynamic Shape 대응 유리 상대적으로 불리
+이미지·영상 처리 SW 생태계 매우 우수 상대적으로 부족
+영상 Encoding/Decoding 전용 HW 지원 별도 HW 필요
+저전력 AI 추론 상대적으로 불리 유리할 수 있음
+Always-on AI 추론 전력 부담 가능 유리할 수 있음
+특히 이미지·영상 생성 모델은 LLM의 Decode 연산과 달리 대규모 병렬 연산을 반복적으로 수행하는 특성이 있습니
+다.
+LLM Decode에서는 Memory BW가 주요 병목이 되는 경우가 많지만, Diffusion 기반 이미지·영상 생성에서는
+Compute 성능, Memory Capacity, Memory BW가 모두 중요합니다.
+따라서 GPU가 이미 탑재된 PC에서 Discrete NPU가 이미지·영상 생성 성능만으로 경쟁하기는 어렵습니다.
+실제로 Microsoft도 Windows ML에서 GPU와 NPU의 역할을 다음과 같이 구분하고 있습니다.
+GPU: 이미지·영상·Generative AI 등 높은 Throughput이 필요한 응용
+NPU: 전력 효율이 중요하고 지속적인 On-device 추론이 필요한 응용
+NVIDIA 역시 RTX GPU를 중심으로 영상 편집, AI 이미지 생성, Upscaling, 3D Rendering, 영상 Encoding 등을 통
+합 지원하고 있습니다.
+•
+•
+AI PC | GPU vs. Discrete NPU 1
+2. 이미지·영상 관련 세부 응용별 경쟁력
+AI 응용 GPU Integrated NPU Discrete NPU 적합한 HW
+고해상도 이미지 생성 ◎ △ ○ GPU
+Text-to-Video 생성 ◎ △ ○ GPU
+영상 Upscaling ◎ ○ ○ GPU
+영상 Rendering ◎ × × GPU
+영상 Encoding/Decoding ◎ △ △ GPU/Media Engine
+실시간 영상 객체 추적 ◎ ○ ◎ 응용에 따라 다름
+배경 제거 ◎ ◎ ◎ Integrated NPU
+실시간 자동 자막 생성 ◎ ◎ ◎ Integrated NPU
+영상 내용 이해(VLM) ◎ ○ ◎ GPU/Discrete NPU
+장시간 영상 모니터링 ○ ◎ ◎ NPU
+영상 기반 AI Agent ◎ ○ ◎ GPU/Discrete NPU
+◎ 매우 적합 / ○ 적합 / △ 제한적 / × 일반적으로 부적합. 범용적인 HW 특성에 따른 정성적 비교이며 개별 제품의
+실측 결과는 아닙니다.
+여기서 주목해야 할 것은 영상 생성(Generation)과 영상 이해(Understanding)는 서로 다른 AI 응용이라는 점입니
+다.
+3. Discrete NPU는 콘텐츠 생성보다 콘텐츠 이해에 집중
+GPU 중심 응용 NPU 차별화 후보 응용
+Content Generation Content Understanding
+이미지 생성, 영상 생성, Rendering, Upscaling, 영
+상 편집
+화면 이해, 영상 내용 분석, 사용자 상황 인식, 개인 Context 축적, AI
+Agent 판단
+높은 Compute 성능 및 Throughput 중심 지속적인 추론 및 전력 효율 중심
+예를 들어 영상 제작자가 Adobe Premiere Pro를 사용한다고 가정하겠습니다.
+GPU는 영상을 생성하고 편집하며 Rendering을 수행합니다. 반면 NPU는 제작자가 어떤 작업을 하고 있는지를 이해
+하고, 필요한 영상 자료를 검색하고, 편집 방향을 제안하며 반복적인 작업을 자동화합니다.
+이러한 역할 분담이라면 GPU와 Discrete NPU가 경쟁하기보다 상호 보완적으로 동작할 수 있습니다.
+다만 이러한 AI Assistant 기능도 Integrated NPU로 충분히 구현할 수 있다면 Discrete NPU가 필요하지 않습니다.
+AI PC | GPU vs. Discrete NPU 2
+4. GPU가 탑재된 AI PC에서 Discrete NPU의 존재 가치
+GPU Resource Offloading
+GPU가 본래의 작업을 수행하는 동안 별도의 NPU에서 AI Agent를 구동하는 방식입니다.
+기존 GPU 중심 AI PC
+Gaming / Rendering
+GPU Main Workload
+AI Agent
+자원 경합
+↓
+GPU + Discrete NPU AI PC
+GPU
+Gaming / Rendering
+Image / Video Generation
+Discrete NPU
+LLM / VLM
+Personal AI Agent
+GPU와 NPU의 독립적인 연산 및 메모리 자원 활용 구조
+이 구조의 주요 장점은 다음과 같습니다.
+게임 FPS 저하 최소화
+영상 Rendering 성능 유지
+GPU VRAM 점유율 감소
+AI Agent의 안정적인 응답 속도 확보
+GPU가 유휴 상태일 때 저전력 AI 서비스 제공
+그러나 Discrete NPU의 전력 소모와 가격을 추가로 부담해야 하므로 실제 시스템 수준에서 얻는 효과를 검증해야 합
+니다.
+5. 소비전력 관점의 경쟁력
+Always-on AI에서는 Peak TOPS보다 동일한 AI 서비스를 제공하는 데 필요한 평균 소비전력이 더 중요합니다.
+다음은 동일한 AI Agent 서비스를 구동한다고 가정한 비교 예시입니다.
+Always-on AI 연간 전력 사용량 비교
+동일한 AI 서비스 성능을 달성한다는 가정
+항목 기본 설정값
+GPU 추가 평균 소비전력 45 W
+Discrete NPU 평균 소비전력 10 W
+하루 AI 사용 시간 8시간
+•
+•
+•
+•
+•
+AI PC | GPU vs. Discrete NPU 3
+131.4 kWh/년
+29.2 kWh/년
+높음
+높음
+항목 기본 설정값
+전력 단가 200원/kWh
+GPU
+Discrete NPU
+연간 전력 비용 절감액 AI 연산 전력 절감률
+20,440원 77.8%
+실측 데이터가 아닌 시뮬레이션입니다. GPU 전체 TDP가 아니라 AI 작업으로 인해 추가되는 소비전력을 기준으로 비
+교해야 합니다.
+기본 조건에서 GPU 대비 약 78%의 AI 연산 전력을 절감하더라도 연간 전기료 절감액은 약 2만 원에 불과합니다.
+따라서 개인용 데스크톱 PC에서는 전기료 절감만으로 20만~30만 원의 Discrete NPU 구매를 정당화하기 어렵습니
+다.
+노트북에서는 배터리 사용 시간, 발열, Fan Noise, Thermal Budget 감소 효과까지 포함할 수 있으므로 상대적으로
+차별화 가능성이 높습니다.
+6. Discrete NPU의 경쟁 영역을 다시 정의할 필요
+지금까지 논의한 Cloud AI, On-premise AI, GPU, Integrated NPU를 모두 고려하면 Discrete NPU가 경쟁해야 할
+영역은 상당히 좁아집니다.
+인프라 주요 역할
+Cloud AI 고성능 모델 및 복잡한 Reasoning
+On-premise AI 기업 기밀정보 및 전사 지식 활용
+GPU 이미지·영상 생성 및 고성능 병렬 연산
+Integrated NPU 저전력 AI, 소형 모델, 기본 Always-on 기능
+Discrete NPU 고성능 Always-on LLM/VLM, 독립 메모리, Multi-Agent 동시 구동, Host 자원 경합 최소화
+이러한 경쟁 구도를 고려하여 Discrete NPU의 유망 응용 순위를 다시 평가하겠습니다.
+7. Discrete NPU Killer Application 재평가
+상대적 사업 매력도 (경쟁 인프라를 모두 고려)
+Always-on Multi-Agent
+Autonomous PC Agent
+AI PC | GPU vs. Discrete NPU 4
+높음
+중상
+중상
+중상
+중간
+낮음
+낮음
+낮음
+낮음
+Personal Memory + Multimodal AI
+GPU 작업과 동시 구동하는 AI Agent
+오프라인 고성능 LLM
+실시간 Gaming AI Coach
+기업용 기밀문서 분석
+AI 이미지 생성
+AI 영상 생성
+일반 AI 챗봇
+배경 제거 및 자동 자막
+기존 인프라의 대체 가능성, HW 차별화, 전력 효율 등을 고려한 자체 정성 평가이며 시장 조사 결과는 아닙니다.
+8. Discrete NPU 제품 Spec.에 대한 시사점
+이미지·영상 생성을 주력 응용에서 제외한다면 Discrete NPU의 Architecture도 GPU와 차별화된 방향으로 설계할
+수 있습니다.
+HW 요소 기술 개발 우선순위 이유
+INT4/INT8 연산 매우 높음 LLM/VLM 추론 효율
+Memory BW 매우 높음 Decode TPS 확보
+Memory Capacity 매우 높음 다수 모델 상주
+SRAM Weight Cache 높음 외부 메모리 접근 절감
+Speculative Decoding/MTP 매우 높음 제한된 Memory BW 극복
+Multi-model Scheduling 매우 높음 Multi-Agent 동시 구동
+저전력 Idle 및 빠른 Wake-up 매우 높음 Always-on AI
+System Memory Offloading 높음 Local DRAM 비용 절감
+FP16/BF16 대규모 연산 중간~높음 Prefill 및 Vision Encoder
+Diffusion 전용 최적화 낮음~중간 GPU와 직접 경쟁 회피
+Video Codec 낮음 기존 GPU/SoC 활용
+LLM/VLM Compiler 매우 높음 모델 호환성 및 성능 확보
+AI PC | GPU vs. Discrete NPU 5
+기존에 검토하셨던 8GB DRAM 및 NAND Flash 기반 Discrete NPU나 SRAM과 System Memory를 활용하는 저비
+용 구조도 이러한 방향에서 검토하는 것이 좋겠습니다.
+특히 DRAM 가격이 높은 상황에서는 GPU와 유사한 범용 AI 가속기를 개발하기보다, LLM/VLM 및 Agentic AI에 특화
+된 구조를 통해 가격과 전력 경쟁력을 확보하는 것이 중요합니다.
+9. 최종 결론
+지금까지의 논의를 종합하면 Discrete NPU의 사업 추진 명분을 다음과 같이 수정할 필요가 있습니다.
+기존 사업 추진 명분 한계 새로운 추진 방향
+Cloud AI 대체 Cloud 모델 성능 우위 Hybrid AI
+기업 기밀정보 보호 On-premise AI로 해결 Endpoint AI Agent
+이미지·영상 생성 GPU 경쟁력 우위 콘텐츠 및 사용자 상황 이해
+저전력 AI 추론 Integrated NPU로 대응 고성능·저전력 복합 추론
+대형 LLM 로컬 구동 DRAM 가격 부담 메모리 효율적인 Multi-Agent
+Discrete NPU의 가장 유망한 포지셔닝은 이미지·영상 생성 가속기가 아니라 고성능 Personal AI Agent 전용 가속
+기라고 생각합니다.
+다만 Always-on Agentic AI 시장 자체가 아직 충분한 규모로 형성되지 않았을 가능성도 고려해야 합니다. 따라서 향
+후 제품 개발에서는 TOPS나 LLM TPS를 먼저 결정하기보다 다음 네 가지를 검증하는 것이 중요합니다.
+Integrated NPU로는 성능이 부족한가?
+GPU를 사용하면 기존 응용의 성능이 저하되는가?
+Cloud 또는 On-premise AI로 처리하기에는 비효율적인가?
+사용자가 추가 HW 비용을 지불할 만큼 서비스 가치가 높은가?
+이 네 가지 조건을 동시에 만족하는 응용이야말로 Discrete NPU의 진정한 Killer Application이라고 판단합니다.
+1.
+2.
+3.
+4.
+AI PC | GPU vs. Discrete NPU 6
