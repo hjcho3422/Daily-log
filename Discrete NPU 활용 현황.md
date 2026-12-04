@@ -347,3 +347,245 @@ Cloud 또는 On-premise AI로 처리하기에는 비효율적인가?
 3.
 4.
 AI PC | GPU vs. Discrete NPU 6
+
+Personal AI Agent | Reference Application & PoC Strategy 1
+TECHNOLOGY & BUSINESS STRATEGY | 2026.12
+Personal AI Agent Reference Application
+기업용·개인용 Discrete NPU 사업 검증 및 PoC 개발 제안
+Reference Application의 목적은 단순한 AI 기능 시연이 아니라 Cloud AI, On-premise AI, GPU,
+Integrated NPU 대비 Discrete NPU를 추가했을 때 발생하는 사용자 가치를 입증하는 것이다.
+선정 조건 의미
+Always-on 사용자 요청 없이도 지속적으로 동작
+Multimodal 화면, 음성, 문서, 영상 등 복합 데이터 이해
+Autonomous 여러 단계의 작업을 판단하고 실행
+Multi-task 여러 AI 모델 및 Agent 동시 구동
+Resource Isolation CPU, GPU, System Memory 자원 경합 최소화
+1. 기업용 Reference Application
+응용 주요 고객 핵심 기능 적합성
+Engineering Copilot 개발 엔지니어 설계·검증 실시간 지원 매우 높음
+Autonomous Office Agent 사무직 Application 간 업무 자동화 높음
+Real-time Meeting Advisor 관리자·엔지니어 회의 중 정보 검증 및 대응 높음
+Personal Knowledge Agent 연구원·전문직 개인 업무 지식 자동 축적 높음
+Project Monitoring Agent 프로젝트 관리자 일정 및 Risk 상시 분석 중간
+Intelligent Security Agent 기업 임직원 정보 유출 및 사기 감지 낮음~중간
+이 보고서는 개발 후보 및 정성적 평가를 정리한 것으로, 상용 제품 목록이나 실측 성능 자료가 아니다.
+Personal AI Agent | Reference Application & PoC Strategy 2
+2. 기업용 Reference Application 상세
+Reference 1. Always-on Engineering Copilot
+반도체 설계 및 검증 엔지니어 전용 AI Agent.
+Demo Scenario: EDA/Simulation Tool 사용 → 화면·Source Code·Log 분석 → 실패 및 성능 저하 감지
+→ 유사 오류 및 과거 자료 검색 → 수정 방안 제안 및 승인 후 재검증 → 기술 보고서 작성.
+구동 모델: LLM 7~14B(기술 분석), Code LLM(Log 분석), VLM(화면 이해), Embedding, Reranker,
+SLM(Event 분류).
+Discrete NPU 차별화: EDA 및 Simulation에 사용되는 CPU와 System Memory 자원 영향을 최소화하면서
+지속적으로 AI 분석. 화면 분석보다 Log 및 Tool API를 우선 활용하고 필요한 경우 VLM을 사용한다.
+예시: Decode 성능이 이전 검증 대비 15% 감소했습니다. PE Utilization은 유사하지만 Memory Stall Cycle이 증가했습니다.
+Weight Loading 구간의 병목이 의심됩니다. 추가 검증 항목을 정리했습니다.
+Reference 2. Autonomous Office Agent
+여러 PC Application을 제어하는 자율 업무 수행 AI.
+Demo Scenario: 최근 3개월 고객 기술 이슈 분석 요청 → Outlook 이메일·첨부파일 검색 → File
+Explorer/Knowledge DB 자료 검색 → Excel 이슈 및 수치 정리 → PowerPoint 보고자료 작성 → Review
+Agent 검증.
+구동 모델: Main LLM(계획), VLM(화면 이해), Embedding(검색), Review LLM(검증), SLM(Tool
+Calling).
+Discrete NPU 차별화: 반복 추론의 응답시간 단축과 기존 PC 작업 동시 실행. On-premise AI 및 API 기반 자
+동화와 비교 검증 필요.
+Microsoft UFO² Desktop AgentOS의 Windows GUI 및 Native API 활용 구조를 초기 개발에 참고할 수 있다.
+Personal AI Agent | Reference Application & PoC Strategy 3
+2. 기업용 Reference Application 상세 (계속)
+Reference 3. Real-time Meeting Advisor
+회의록 작성을 넘어 실시간 의사결정을 지원하는 AI.
+Demo Scenario: 회의 전 과거 협의 및 예상 질문 정리 → 회의 중 음성 인식, 번역, 자료 검색 및 검증 → 회의 후
+회의록, Action Item, 대응자료 작성.
+구동 모델: ASR, Translation Model, LLM, Embedding/Reranker, VLM(공유 화면 분석).
+Discrete NPU 차별화: 음성 인식, 번역, 검색, LLM 추론 동시 구동. 참석자 동의와 기업 보안 정책 준수 필요.
+예시: 고객이 128K Context에서 TTFT 30초라고 언급하면 기존 Benchmark를 검색하고 모델 크기, 양자화, Input Sequence
+Length, Memory BW 및 측정 조건 확인을 제안한다.
+Reference 4. Personal Knowledge Agent
+직원 개인의 업무 경험과 지식을 지속적으로 축적하는 AI.
+Demo Scenario: 이메일·기술 문서·회의·개발 업무 → Continuous Context Understanding → Personal
+Knowledge Database → 개인 업무 지원. 6개월 업무 이력을 바탕으로 의사결정 이유, 기술 이슈 변경 이력, 검
+증 결과를 검색하고 관련 지식을 선제적으로 제안.
+구동 모델: VLM, LLM, Embedding, Reranker, SLM.
+Discrete NPU 차별화: NAND Flash 기반 Personal Knowledge Storage와 연계 가능. 기본 문서 색인 및 검
+색만으로는 Integrated NPU 대비 차별화가 어렵다.
+3. 개인용 Reference Application
+응용 주요 고객 핵심 기능 적합성
+Personal PC Agent 일반 PC 사용자 복합 업무 자동화 높음
+Digital Memory Agent 학생·전문직 디지털 기억 관리 높음
+Real-time AI Tutor 학생·학습자 실시간 교육 높음
+Gaming AI Coach Gamer 게임 상황 이해 및 코칭 매우 높음
+Creator Management Agent Creator 제작 및 운영 관리 높음
+Personal Secretary 일반 소비자 일정·이메일·예약 낮음~중간
+Shopping & Finance Agent 일반 소비자 구매 및 소비활동 낮음
+Personal AI Agent | Reference Application & PoC Strategy 4
+3. 개인용 Reference Application 상세
+Reference 5. Gaming AI Coach
+GPU는 게임을 실행하고 Discrete NPU는 AI Coach를 구동한다.
+Demo Scenario: 게임 화면 분석 → 상황에 맞는 전략 및 도움말 제공 → 음성 질의응답 → 게임 종료 후 플레이
+분석.
+구동 모델: VLM, LLM, ASR/TTS.
+Discrete NPU 차별화: GPU Rendering 및 VRAM 자원 경합 감소. NVIDIA Project G-Assist를 비교 대상으
+로 활용할 수 있다.
+비교 Benchmark 목표 예시
+AI 구동 시 평균 FPS 감소 3% 이하
+1% Low FPS 감소 5% 이하
+게임 화면 분석 초당 1~3장
+AI 음성 응답 시작 2초 이내
+AI 가속기 평균 전력 10W 이하
+제안 목표이며 실측 데이터가 아니다. 게임사 정책을 준수하는 코칭 기능으로 한정한다.
+Reference 6. Real-time Personal AI Tutor
+PC 화면과 학습 과정을 이해하는 개인 전담 AI 교사.
+Demo Scenario: Python 작성 → Code 작성 과정 및 화면 이해 → 반복 오류와 어려운 개념 감지 → 정답 대신
+단계별 Hint 음성 제공 → 수정 결과 확인 → 학습 이력 기반 맞춤형 문제 생성.
+구동 모델: VLM(화면), LLM/Code LLM(풀이 분석), ASR, TTS, Embedding(교재 및 이력 검색).
+Discrete NPU 차별화: VLM, LLM, 음성 인식 및 생성 모델 동시 구동과 낮은 응답 지연.
+Personal AI Agent | Reference Application & PoC Strategy 5
+3. 개인용 Reference Application 상세 (계속)
+Reference 7. Digital Memory Agent
+사용자의 디지털 활동을 기억하고 필요한 순간에 활용하는 AI.
+Demo Scenario: 지난달 시청한 SRAM Weight Cache 관련 NPU 영상 검색 요청 → 웹페이지·자막·화면 기
+록·문서 검색 → 관련 영상과 장면 제공. 현재 읽는 기술 자료와 과거 관심사를 연결하여 추천.
+구동 모델: VLM, OCR, Speech, Embedding, LLM.
+Discrete NPU 차별화: 256GB NAND Flash를 활용한 Personal AI Memory Module로 발전 가능.
+메모리 활용 목적
+SRAM 실시간 AI 연산 및 Weight Cache
+DRAM LLM, VLM, KV Cache
+NAND Flash 개인 장기 기억 및 추가 AI 모델
+System Memory 대용량 데이터 및 Host Application 연계
+개인정보 기록은 사용자 동의, 암호화, 민감정보 제외, 기록 중지 및 삭제 기능을 기본으로 제공해야 한다.
+Reference 8. Creator Management Agent
+1인 콘텐츠 제작자의 기획부터 운영까지 지원하는 AI.
+Demo Scenario: GPU에서 영상 Rendering을 진행하는 동안 NPU는 영상 내용 분석, 제목·설명·자막 수정안,
+Thumbnail 제작 지시 및 게시 계획을 준비.
+구동 모델: LLM, VLM, Speech, Embedding.
+Discrete NPU 차별화: 이미지·영상 생성 자체가 아니라 제작자의 업무 자동화에 집중하고 GPU 자원 경합을 줄
+인다.
+GPU 담당 Discrete NPU 담당
+이미지 및 영상 생성 콘텐츠 기획, 시나리오 분석
+영상 편집 및 Rendering 영상 내용 이해, 과거 콘텐츠 검색
+Upscaling 제작 과정 관리
+Personal AI Agent | Reference Application & PoC Strategy 6
+4. 공개 Reference Framework
+새로운 Agent SW를 처음부터 개발하기보다 공개 프로젝트를 활용해 NPU Backend를 적용하는 것이 초기
+PoC에 효과적이다.
+기술 및 제품 주요 기능 활용 방향
+Microsoft UFO² Windows GUI 및 Application 제어 Office / Engineering Agent
+OpenAI Computer-Using Agent 화면 기반 PC 및 Browser 제어 Agent 실행 구조 참고
+NVIDIA Project G-Assist Local AI 기반 PC 최적화 및 제어 Gaming Agent 비교 대상
+OSWorld Computer Use 성능 평가 Task Success Rate 평가
+WebArena Browser 기반 복합 업무 평가 업무 수행 능력 평가
+참고 링크: github.com/microsoft/UFO | openai.com/index/computer-using-agent/ |
+nvidia.com/en-us/software/nvidia-app/g-assist/
+모든 프로젝트가 Discrete NPU에서 바로 구동되는 것은 아니다. 모델 호환성, 라이선스, Runtime 이식 및 Tool 지원 여부를 확인
+해야 한다. 링크는 직전 답변의 참고 자료이며 이번 PDF 작성 과정에서 재검증하지 않았다.
+5. Reference Application별 HW 요구사항
+Application Main LLM VLM 모델 수 TPS DRAM
+Engineering Copilot 7~14B 필요시 3~5 30~50 8~16GB
+Autonomous Office 7~14B 필요시 2~4 40~60 8~16GB
+Meeting Advisor 3~8B 선택 4~6 20~40 8GB
+Personal Knowledge 3~8B 필요 3~4 20~40 8GB
+Gaming AI Coach 3~8B 필요 3~4 30~50 8GB
+Personal AI Tutor 7~14B 필요 4~5 30~50 8~16GB
+Digital Memory 3~8B 필요 3~5 20~40 8GB
+Creator Management 7~14B 필요 3~5 30~50 8~16GB
+초기 설계 목표 예시. TPS는 Main LLM Decode 기준이며, 정확도·양자화·Context Length·동시 구동에 따라 달라진다. 동시 모
+델 수가 모든 모델의 DRAM 상주를 의미하지 않는다.
+Personal AI Agent | Reference Application & PoC Strategy 7
+5. 8GB DRAM + 256GB NAND Architecture
+계층 구성 및 역할
+Host PC OS · Application · Agent Orchestrator
+PCIe Host와 Discrete NPU 간 연결
+Multi-model Compute Engine LLM · Vision · Speech · Embedding
+SRAM / Weight Cache 연산 데이터 및 Weight Cache
+8GB Local DRAM Main LLM · VLM/SLM · KV Cache
+256GB NAND Flash
+Additional AI Models · Personal Memory · Vector DB · Model
+Repository
+NAND Flash의 역할은 LLM Weight를 매 Token마다 읽는 것이 아니라, 추가 모델과 장기 기억을 저장하고 필
+요한 모델을 DRAM으로 Loading하는 것이다. 핵심 요소 기술은 Multi-model Scheduling, Speculative
+Decoding, Model Switching, Weight Compression, SRAM Cache 및 저전력 관리이다.
+6. Reference Application별 사업 매력도
+기업용
+Engineering Copilot 90
+Autonomous Office Agent 85
+Real-time Meeting Advisor 80
+Personal Knowledge Agent 75
+Project Monitoring Agent 50
+개인용
+Gaming AI Coach 90
+Real-time AI Tutor 85
+Personal PC Agent 85
+Digital Memory Agent 80
+Creator Management Agent 75
+Personal Secretary 45
+100점 만점의 자체 정성 평가. 차별화 가능성, 고객 가치, 실시간성 및 Demo 효과 기준이며 실제 시장 규모와 구매 의향은 반영하
+지 않았다.
+Personal AI Agent | Reference Application & PoC Strategy 8
+7. 우선 개발할 3가지 Reference Application
+Reference 입증할 가치 주요 고객
+A. Gaming AI Coach
+게임 FPS 유지, 실시간 VLM+LLM, GPU VRAM 경합 최
+소화
+Gaming PC OEM
+B. Engineering Copilot
+실시간 기술 업무 지원, CPU/System Memory 경합 최소
+화, Hybrid 동작
+Enterprise PC /
+Workstation OEM
+C. Personal Memory & PC
+Agent
+Always-on Multimodal AI, 다수 모델 동시 구동,
+DRAM/NAND 개인 지식 축적, 복합 업무 수행
+일반 AI PC OEM
+8. 고객 설득을 위한 PoC Benchmark
+Test Configuration 구성
+Config A Cloud 또는 On-premise AI + CPU
+Config B Integrated NPU + CPU
+Config C Discrete GPU + CPU
+Config D Discrete NPU + 기존 PC HW
+평가 항목 Engineering Gaming Personal Agent
+Task Completion Time 핵심 일반 핵심
+Task Success Rate 핵심 일반 핵심
+GPU FPS 유지 부차 핵심 일반
+Host CPU 점유율 핵심 일반 핵심
+System Memory 사용량 핵심 일반 핵심
+Multi-model 성능 핵심 핵심 핵심
+P95 Response Latency 일반 핵심 핵심
+평균 소비전력 일반 핵심 핵심
+서버 Offload 효과 핵심 부차 일반
+Personal AI Agent | Reference Application & PoC Strategy 9
+8. Gaming AI Coach PoC 목표 예시
+구성 Gaming FPS AI Decode TPS
+AI 미구동 120 -
+GPU AI 100 35
+Integrated NPU AI 118 12
+Discrete NPU AI 117 40
+가상 데이터이며 실측 성능이 아니다. 동일 모델, 정확도, Context Length, 화면 분석 빈도 및 시스템 전력 조건에서 검증해야 한다.
+Discrete NPU의 FPS 감소는 예시 기준 2.5%이다. GPU보다 기존 Application 성능에 미치는 영향이 적고 Integrated NPU보
+다 높은 AI 서비스 성능을 제공하며 Cloud 없이 개인화된 서비스를 지속할 수 있는지 확인한다.
+9. Reference Application 개발 로드맵
+단계 기간 주요 개발 내용
+Phase 1. SW Reference 확보 0~3개월
+공개 Framework 활용, LLM/VLM 선정, GPU Baseline 확보,
+대표 시나리오 구현
+Phase 2. NPU PoC 3~6개월
+Runtime 이식, Multi-model 구동, GPU 및 Integrated NPU
+대비 성능·전력 비교
+Phase 3. OEM Demo 6~9개월 Gaming/Enterprise PC 최적화, OEM 공동 평가, 요구사항 확인
+Phase 4. Productization 9~12개월
+Agent SDK, Application 연동, 메모리 최적화, 보안 및 안정성 검
+증
+개발 인력과 기존 Runtime 완성도에 따라 달라지는 제안 일정이다.
+10. 최종 제안
+Reference 고객에게 입증할 가치 경쟁 대상
+Gaming AI Coach 기존 PC 성능을 저하시키지 않는 AI GPU
+Engineering Copilot 전문 업무 생산성 및 Host 자원 독립성 On-premise AI
+Personal Memory & PC Agent 고성능 Always-on 개인화 AI
+Integrated NPU / Cloud
+AI
+Gaming AI Coach는 HW 차별성, Engineering Copilot은 기업 고객의 구매 명분, Personal Memory &
+PC Agent는 장기적인 메모리 사업 확대 가능성을 검증한다. 공통 LLM, VLM, Speech, Embedding,
+Multi-model Runtime을 Personal AI Agent SDK로 통합하면 개별 응용 개발 비용을 줄일 수 있다.
+궁극적으로 TOPS와 TPS만 제시하는 대신, Discrete NPU를 탑재했을 때 기존 PC에서 원활하게 제공하지 못했
+던 AI 서비스가 가능해진다는 것을 실제 Demo로 입증해야 한다.
